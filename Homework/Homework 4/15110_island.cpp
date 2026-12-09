@@ -1,7 +1,6 @@
 #include <iostream>
 #include <vector>
 #include <queue>
-#include <stack>
 
 int main() {
     int m, n, e, u, v, w;
