@@ -2,7 +2,6 @@
 #include <stack>
 #include <vector>
 #include <algorithm>
-#include <string>
 
 int main() {
     int m;
@@ -14,6 +13,10 @@ int main() {
         std::cin >> n >> e;
 
         std::vector<std::vector<int>> adj(n);
+        std::vector<bool> visited(n, false);
+        std::stack<std::pair<int, int>> s;
+        int components = 0;
+        bool first = true;
 
         for (int j = 0; j < e; j++)
         {
@@ -29,18 +32,11 @@ int main() {
             std::sort(adj[j].begin(), adj[j].end());
         }
 
-        std::vector<bool> visited(n, false);
-        std::stack<std::pair<int, int>> s;
-        int components = 0;
-        bool first = true;
-
         for (int j = 0; j < n; j++)
         {
             if (!visited[j])
             {
-                components++;
-                visited[j] = true;
-                
+                components++;  
                 if (!first)
                 {
                     std::cout << ' ';
@@ -48,6 +44,7 @@ int main() {
                 first = false;
                 std::cout << j;
 
+                visited[j] = true;
                 s.push({j,0});
 
                 while (!s.empty())
@@ -66,14 +63,13 @@ int main() {
 
                     if (!visited[neighbor])
                     {
-                        visited[neighbor] = true;
-
                         if (!first)
                         {
                             std::cout << ' ';
                         }
                         std::cout << neighbor;
 
+                        visited[neighbor] = true;
                         s.push({neighbor, 0});
                     }
                 }
